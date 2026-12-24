@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.sfedu.catalog.controller.EditController"
+      stylesheets="@styles.css" prefWidth="475" spacing="9" styleClass="form">
+    <Label fx:id="heading" styleClass="form-title"/>
+    <Label fx:id="labelOne"/>
+    <TextField fx:id="one"/>
+    <Label fx:id="labelTwo"/>
+    <TextField fx:id="two"/>
+    <Label fx:id="yearLabel"/>
+    <TextField fx:id="year" promptText="Четыре цифры"/>
+    <VBox fx:id="authorBox" spacing="9">
+        <Label text="Автор"/>
+        <ComboBox fx:id="writer" maxWidth="Infinity" promptText="Выберите автора"/>
+    </VBox>
+    <Label fx:id="hint" minHeight="24" wrapText="true" styleClass="hint"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <ProgressIndicator fx:id="progress" maxHeight="22" maxWidth="22"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancel" text="Отмена" cancelButton="true" onAction="#close"/>
+        <Button fx:id="save" text="Сохранить" defaultButton="true" styleClass="primary" onAction="#submit"/>
+    </HBox>
+</VBox>

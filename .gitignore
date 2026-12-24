@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+db.properties
+.env*
+logs/
+*.log
+*.docx
+*.pdf
+local.cmd
+/Catalog/

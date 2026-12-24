@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.sfedu.catalog.controller.MainController"
+      stylesheets="@styles.css" prefWidth="1090" prefHeight="690" styleClass="page">
+    <HBox alignment="CENTER_LEFT" spacing="14" styleClass="banner">
+        <SVGPath styleClass="icon" content="M0 2 Q8 0 15 5 L15 28 Q8 23 0 25 Z M19 5 Q26 0 34 2 L34 25 Q26 23 19 28 Z"/>
+        <Label text="Книжный каталог" styleClass="heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refresh" text="Обновить" onAction="#reload" styleClass="outline"/>
+    </HBox>
+    <VBox spacing="16" styleClass="body" VBox.vgrow="ALWAYS">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ToggleButton fx:id="booksTab" selected="true" text="Книги" onAction="#openBooks"/>
+            <ToggleButton fx:id="authorsTab" text="Авторы" onAction="#openAuthors"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="edit" text="Изменить" onAction="#editItem"/>
+            <Button fx:id="delete" text="Удалить" onAction="#deleteItem" styleClass="danger"/>
+            <Button fx:id="add" text="+  Добавить книгу" onAction="#addItem" styleClass="primary"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="search" promptText="Поиск по названию книги" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="filter" prefWidth="278" promptText="Все авторы"/>
+            <Button fx:id="reset" text="Сбросить" onAction="#reset"/>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS">
+            <TableView fx:id="books">
+                <columns>
+                    <TableColumn fx:id="titleCol" text="Название книги" prefWidth="405"/>
+                    <TableColumn fx:id="byCol" text="Автор" prefWidth="265"/>
+                    <TableColumn fx:id="isbnCol" text="ISBN" prefWidth="185" styleClass="digits"/>
+                    <TableColumn fx:id="yearCol" text="Год" prefWidth="110"/>
+                </columns>
+            </TableView>
+            <TableView fx:id="authors" visible="false">
+                <columns>
+                    <TableColumn fx:id="lastCol" text="Фамилия" prefWidth="310"/>
+                    <TableColumn fx:id="firstCol" text="Имя" prefWidth="310"/>
+                    <TableColumn fx:id="birthCol" text="Год рождения" prefWidth="210"/>
+                </columns>
+            </TableView>
+        </StackPane>
+        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="24">
+            <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20" maxWidth="20" maxHeight="20"/>
+            <Label fx:id="status" styleClass="status"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="count" styleClass="total"/>
+        </HBox>
+    </VBox>
+</VBox>
