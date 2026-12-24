@@ -19,6 +19,7 @@ import java.util.function.Supplier;
 
 public class MainController {
     private static final Logger log = LoggerFactory.getLogger(MainController.class);
+    private static final Author ALL = new Author(0, "", "Все авторы", 0);
     private final CatalogService service = new CatalogService();
     private final BooleanProperty busy = new SimpleBooleanProperty(false);
     private final ObservableList<Book> items = FXCollections.observableArrayList();
@@ -101,11 +102,12 @@ public class MainController {
 
     @FXML private void reset() {
         search.clear();
-        filter.setValue(null);
+        filter.setValue(ALL);
     }
 
     private void applyFilter() {
-        shown.setPredicate(Filters.books(search.getText(), filter.getValue()));
+        Author selected = filter.getValue();
+        shown.setPredicate(Filters.books(search.getText(), selected == ALL ? null : selected));
         writers.setPredicate(Filters.authors(search.getText()));
     }
 
@@ -150,12 +152,16 @@ public class MainController {
         Book book = books.getSelectionModel().getSelectedItem();
         Author author = authors.getSelectionModel().getSelectedItem();
         String name = isBook ? book.title() : author.name();
+        var yes = new ButtonType("Удалить", ButtonBar.ButtonData.YES);
+        var no = new ButtonType("Отмена", ButtonBar.ButtonData.CANCEL_CLOSE);
         Alert dialog = new Alert(Alert.AlertType.CONFIRMATION,
-                "Удалить «" + name + "»?", ButtonType.YES, ButtonType.NO);
+                "Удалить «" + name + "»?", yes, no);
         dialog.initOwner(books.getScene().getWindow());
+        ((Button) dialog.getDialogPane().lookupButton(yes)).setDefaultButton(false);
+        ((Button) dialog.getDialogPane().lookupButton(no)).setDefaultButton(true);
         dialog.setTitle("Подтверждение");
         dialog.setHeaderText(isBook ? "Удаление книги" : "Удаление автора");
-        if (dialog.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
+        if (dialog.showAndWait().orElse(no) == yes) {
             execute("Запись удалена", () -> isBook
                     ? service.delete(book) : service.delete(author), null);
         }
@@ -172,9 +178,10 @@ public class MainController {
             Author selected = filter.getValue();
             names.setAll(result.authors());
             items.setAll(result.books());
-            filter.getItems().setAll(names);
-            if (selected != null) filter.setValue(names.stream()
-                    .filter(a -> a.id() == selected.id()).findFirst().orElse(null));
+            filter.getItems().setAll(ALL);
+            filter.getItems().addAll(names);
+            filter.setValue(selected == null ? ALL : names.stream()
+                    .filter(a -> a.id() == selected.id()).findFirst().orElse(ALL));
             applyFilter();
             busy.set(false);
             status.setText(message);
